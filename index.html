@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uzunluk Ölçme Birimleri Atölyesi • Sayfa 154-156</title>
+    <style>
+        :root {
+            --emerald: #00796b;
+            --emerald-dark: #004d40;
+            --mint-bg: #e7f6f2;
+            --blue: #1565c0;
+            --blue-dark: #0a3d8f;
+            --blue-bg: #eef5ff;
+            --orange: #f57c00;
+            --orange-dark: #bb4d00;
+            --yellow: #f5b800;
+            --yellow-dark: #b28000;
+            --green: #2e8b22;
+            --green-dark: #1d6114;
+            --red: #d92638;
+            --red-dark: #991724;
+            --dark: #14283c;
+            --panel-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #dff4ef 0%, #ebf4ff 55%, #e2eefb 100%);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .bg-bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .bottom-stripe {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0, 121, 107, 0.1) 0px, rgba(0, 121, 107, 0.1) 24px,
+                rgba(21, 101, 192, 0.1) 24px, rgba(21, 101, 192, 0.1) 48px
+            );
+            border-top: 2px solid rgba(0, 121, 107, 0.18);
+            z-index: 0;
+            pointer-events: none;
+        }
+        #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
+
+        /* ÜST HUD (İSİM KUTUSU TAM ORTADA) */
+        .top-hud {
+            width: calc(100% - 14px);
+            max-width: 1360px;
+            padding: 4px 0 3px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            z-index: 15;
+            flex-shrink: 0;
+        }
+        .hud-left { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 6px; }
+        .creator-pill {
+            grid-column: 2;
+            justify-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 2.5px solid var(--emerald);
+            border-radius: 22px;
+            padding: 3px 14px;
+            box-shadow: 0 3px 0 rgba(0, 77, 64, 0.2);
+        }
+        .creator-name { font-weight: 900; font-size: clamp(12.5px, 1.4vw, 15.5px); color: var(--dark); white-space: nowrap; }
+        .creator-insta {
+            background: linear-gradient(180deg, var(--orange), #e06500);
+            color: #fff;
+            text-decoration: none;
+            font-size: clamp(11px, 1.2vw, 13px);
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 14px;
+            box-shadow: 0 2px 0 var(--orange-dark);
+            white-space: nowrap;
+        }
+        .hud-right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 6px; }
+        .hud-chip {
+            background: #ffffff;
+            color: var(--dark);
+            border: 2.5px solid var(--blue);
+            border-radius: 14px;
+            padding: 3px 11px;
+            font-size: clamp(12px, 1.3vw, 14.5px);
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 0 rgba(21, 101, 192, 0.24);
+            white-space: nowrap;
+        }
+        .hud-chip span { color: var(--red); }
+        .btn-sound {
+            background: #ffffff;
+            color: var(--blue);
+            border: 2.5px solid var(--blue);
+            border-radius: 11px;
+            width: 31px;
+            height: 31px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 rgba(21, 101, 192, 0.24);
+        }
+
+        /* 4 SAYFA / BÖLÜM SEKMESİ (SAYFA SIRASINA GÖRE: S.154 → S.155 Merdiven → S.155 Etk.2 → S.156 Etk.2) */
+        .page-tabs {
+            width: calc(100% - 14px);
+            max-width: 1360px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-bottom: 5px;
+            z-index: 15;
+            flex-shrink: 0;
+        }
+        .page-tab {
+            background: #ffffff;
+            border: 2.5px solid var(--emerald);
+            border-radius: 11px;
+            padding: 5px 6px;
+            font-size: clamp(11px, 1.2vw, 14px);
+            font-weight: 900;
+            color: var(--emerald-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 3px 0 var(--emerald-dark);
+            transition: all 0.14s;
+            white-space: nowrap;
+        }
+        .page-tab.active {
+            background: linear-gradient(180deg, #ff9626 0%, var(--orange) 100%);
+            color: #ffffff;
+            border-color: var(--orange-dark);
+            box-shadow: 0 3px 0 var(--orange-dark);
+        }
+        .page-tab.done-p {
+            background: var(--green);
+            color: #ffffff;
+            border-color: var(--green-dark);
+            box-shadow: 0 3px 0 var(--green-dark);
+        }
+        .page-tab.active.done-p {
+            background: linear-gradient(180deg, #ff9626 0%, var(--orange) 100%);
+            border-color: var(--orange-dark);
+            box-shadow: 0 3px 0 var(--orange-dark);
+        }
+
+        /* ANA OYUN KABUĞU */
+        #stage-shell {
+            width: calc(100% - 14px);
+            max-width: 1360px;
+            flex: 1 1 auto;
+            min-height: 0;
+            margin-bottom: 6px;
+            background: var(--panel-bg);
+            border: 3.5px solid var(--emerald);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0, 77, 64, 0.15), 0 4px 0 var(--emerald-dark);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+
+        /* MERKEZİ FİLİGRAN */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: clamp(26px, 5vw, 58px);
+            font-weight: 900;
+            color: rgba(0, 121, 107, 0.055);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .stage-head {
+            background: linear-gradient(90deg, var(--emerald) 0%, #0a8d7e 55%, var(--blue) 100%);
+            color: #fff;
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            border-bottom: 4px solid var(--yellow);
+            flex-shrink: 0;
+            z-index: 2;
+        }
+        .head-title {
+            font-size: clamp(13.5px, 1.5vw, 18.5px);
+            font-weight: 900;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+            min-width: 0;
+            flex: 1 1 auto;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+        #stage-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .prob-ribbon {
+            background: var(--red);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 900;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 0 var(--red-dark);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .page-pill {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 900;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .head-nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .nav-mini {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            color: #fff;
+            border-radius: 9px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .nav-mini:disabled { opacity: 0.4; cursor: default; }
+
+        .progress-track { width: 100%; height: 6px; background: #d6ebe6; flex-shrink: 0; z-index: 2; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green)); transition: width 0.3s ease; }
+
+        /* ALT SORU PİLLERİ ŞERİDİ */
+        .sub-nav-strip {
+            width: 100%;
+            background: #f1f8f6;
+            border-bottom: 2px solid #cce7e1;
+            padding: 5px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+        .sub-pill {
+            padding: 3px 9px;
+            border-radius: 9px;
+            border: 2px solid #b2dfdb;
+            background: #ffffff;
+            color: var(--emerald-dark);
+            font-size: 11.5px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .sub-pill.current {
+            background: var(--orange);
+            border-color: var(--orange-dark);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+        .sub-pill.solved {
+            background: #dcfce7;
+            border-color: var(--green);
+            color: var(--green-dark);
+        }
+        .sub-pill.current.solved {
+            background: var(--orange);
+            border-color: var(--orange-dark);
+            color: #ffffff;
+        }
+
+        /* İÇERİK GÖVDESİ */
+        .stage-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: clamp(7px, 1.1vh, 12px) clamp(10px, 1.5vw, 18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(7px, 1vh, 10px);
+            z-index: 2;
+        }
+
+        /* SENARYO / SORU BANDI */
+        .scenario-card {
+            width: 100%;
+            max-width: 1220px;
+            background: var(--blue-bg);
+            border: 2.5px solid var(--blue);
+            border-left: 7px solid var(--orange);
+            border-radius: 13px;
+            padding: clamp(7px, 1vh, 10px) 14px;
+            box-shadow: 0 3px 8px rgba(21, 101, 192, 0.08);
+            flex-shrink: 0;
+        }
+        .scenario-text {
+            font-size: clamp(13px, 1.32vw, 16.5px);
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+        .scenario-text b { color: var(--blue-dark); font-weight: 900; }
+
+        /* 2 SÜTUNLU ÇALIŞMA ALANI (SIFIR ÜST ÜSTE BİNME) */
+        .workspace-grid {
+            width: 100%;
+            max-width: 1220px;
+            flex: 0 0 auto;
+            display: grid;
+            grid-template-columns: 1.12fr 0.98fr;
+            gap: 12px;
+            align-items: start;
+        }
+        .model-box {
+            background: var(--mint-bg);
+            border: 3px solid var(--emerald);
+            border-radius: 16px;
+            padding: clamp(8px, 1.1vh, 13px) 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            height: auto;
+            box-shadow: 0 4px 0 rgba(0, 77, 64, 0.14);
+        }
+        .right-box {
+            background: var(--blue-bg);
+            border: 3px solid var(--blue);
+            border-radius: 16px;
+            padding: clamp(8px, 1.1vh, 13px) 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 9px;
+            height: auto;
+            box-shadow: 0 4px 0 rgba(10, 61, 143, 0.14);
+        }
+
+        .box-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .pill-title {
+            background: var(--emerald);
+            color: #fff;
+            font-size: clamp(12px, 1.22vw, 14.5px);
+            font-weight: 900;
+            padding: 3px 11px;
+            border-radius: 9px;
+            box-shadow: 0 2.5px 0 var(--emerald-dark);
+        }
+        .pill-stat {
+            background: #fff8db;
+            border: 2px solid var(--yellow-dark);
+            color: #7a5200;
+            font-size: clamp(11.5px, 1.2vw, 14px);
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 9px;
+            white-space: nowrap;
+        }
+
+        .model-svg {
+            width: 100%;
+            max-width: 470px;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        /* BASAMAK DEĞERİ KUTUCUKLARI (S.154 ç) */
+        .digit-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #0f172a;
+            padding: 10px 18px;
+            border-radius: 14px;
+            border: 3px solid #38bdf8;
+        }
+        .d-tile {
+            min-width: 44px;
+            height: 54px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .d-tile.t-m { background: #0284c7; }
+        .d-tile.t-dm { background: #16a34a; }
+        .d-tile.t-cm { background: #f57c00; }
+        .d-comma { font-size: 32px; font-weight: 900; color: #fde047; padding: 0 2px; }
+        .d-unit { font-size: 20px; font-weight: 900; color: #bae6fd; margin-left: 6px; }
+
+        /* BOY ÖLÇER SLIDER (S.154 d) */
+        .height-sliders {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .h-ctrl {
+            background: #ffffff;
+            border: 2px solid #b2dfdb;
+            border-radius: 11px;
+            padding: 7px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12.5px;
+            font-weight: 900;
+        }
+        .h-ctrl input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
+
+        /* 7 BASAMAKLI MERDİVEN (S.155 BİLGİ KUTUSU) */
+        .ladder-svg {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+        .l-step { cursor: pointer; transition: filter 0.2s, opacity 0.2s; }
+        .l-step.active-step { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95)); }
+        .conv-live {
+            width: 100%;
+            background: #0f172a;
+            color: #38bdf8;
+            border: 2.5px solid #38bdf8;
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(18px, 2.3vw, 25px);
+            font-weight: 900;
+        }
+        .conv-live.reached {
+            background: #14532d;
+            color: #86efac;
+            border-color: #4ade80;
+            animation: popIn 0.3s ease;
+        }
+        .book-info-box {
+            width: 100%;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-left: 6px solid var(--orange);
+            border-radius: 11px;
+            padding: 8px 11px;
+            font-size: clamp(12px, 1.18vw, 14px);
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+        .book-info-tag {
+            display: inline-block;
+            background: var(--blue);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 1px 9px;
+            border-radius: 7px;
+            margin-bottom: 3px;
+        }
+
+        /* ETKİNLİK 2: 5 BİRİM SEÇİM BUTONU IZGARASI */
+        .unit-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+        .unit-btn {
+            background: #ffffff;
+            border: 2.5px solid var(--blue);
+            border-radius: 12px;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            box-shadow: 0 3.5px 0 var(--blue-dark);
+            transition: all 0.12s;
+        }
+        .unit-btn:hover { background: #e8f2ff; transform: translateY(-1px); }
+        .unit-btn:active { transform: translateY(3px); box-shadow: none; }
+        .unit-btn .u-sym { font-size: clamp(16px, 1.7vw, 20px); font-weight: 900; color: var(--blue-dark); }
+        .unit-btn .u-name { font-size: 11.5px; font-weight: 800; color: #475569; }
+        .unit-btn.correct { background: var(--green); border-color: var(--green-dark); box-shadow: 0 3.5px 0 var(--green-dark); }
+        .unit-btn.correct .u-sym, .unit-btn.correct .u-name { color: #ffffff; }
+        .unit-btn.wrong { background: var(--red); border-color: var(--red-dark); box-shadow: 0 3.5px 0 var(--red-dark); animation: shake 0.35s; }
+        .unit-btn.wrong .u-sym, .unit-btn.wrong .u-name { color: #ffffff; }
+
+        /* DESİMETRE ÖRNEK KARTLARI (S.156 h) */
+        .dm-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .dm-obj-card {
+            background: #ffffff;
+            border: 2.5px solid #90caf9;
+            border-radius: 13px;
+            padding: 9px 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 3px 0 rgba(21, 101, 192, 0.2);
+            transition: all 0.14s;
+        }
+        .dm-obj-card:hover { transform: translateY(-2px); border-color: var(--orange); }
+        .dm-obj-card.ok-pick { background: #dcfce7; border-color: var(--green); box-shadow: 0 3px 0 var(--green-dark); }
+        .dm-obj-card.bad-pick { background: #fee2e2; border-color: var(--red); animation: shake 0.35s; }
+        .dm-emoji { font-size: 30px; }
+        .dm-name { font-size: 12.5px; font-weight: 900; color: var(--dark); line-height: 1.2; }
+
+        /* ALT SORU KARTLARI & INPUTLAR */
+        .steps-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+        .sub-step {
+            background: #ffffff;
+            border: 2.5px solid #90caf9;
+            border-radius: 12px;
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: all 0.25s;
+        }
+        .sub-step.locked { opacity: 0.45; pointer-events: none; }
+        .sub-step.solved { background: #f0fdf4; border-color: var(--green); }
+        .sub-q {
+            font-size: clamp(13px, 1.32vw, 16px);
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.36;
+        }
+
+        .ans-form { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; width: 100%; }
+        .ans-input {
+            width: 112px;
+            padding: 7px 10px;
+            border: 2.5px solid var(--blue);
+            border-radius: 10px;
+            font-size: clamp(14.5px, 1.45vw, 17px);
+            font-weight: 900;
+            color: var(--dark);
+            text-align: center;
+            background: #ffffff;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .ans-input.wide-txt { width: 100%; max-width: 280px; text-align: left; font-size: 14px; }
+        .ans-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.22); }
+        .ans-input.ok-inp { border-color: var(--green); background: #dcfce7; color: var(--green-dark); }
+        .ans-input.err-inp { border-color: var(--red); background: #fee2e2; animation: shake 0.35s; }
+        .ans-select {
+            padding: 7px 10px;
+            border: 2.5px solid var(--blue);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--dark);
+            background: #ffffff;
+            cursor: pointer;
+        }
+        .ans-unit { font-size: clamp(13.5px, 1.35vw, 16px); font-weight: 900; color: var(--blue-dark); }
+        .mini-check-btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #1e7be0, var(--blue));
+            color: #fff;
+            font-size: clamp(13px, 1.3vw, 15px);
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--blue-dark);
+            white-space: nowrap;
+        }
+        .mini-check-btn:active { transform: translateY(2px); box-shadow: none; }
+        .mini-check-btn:disabled { background: var(--green); box-shadow: 0 3px 0 var(--green-dark); cursor: default; }
+
+        .choice-row { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; }
+        .choice-btn {
+            flex: 1 1 160px;
+            background: #ffffff;
+            border: 2.5px solid var(--blue);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: clamp(12.5px, 1.28vw, 15px);
+            font-weight: 800;
+            color: var(--dark);
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--blue-dark);
+            text-align: center;
+            line-height: 1.3;
+            transition: all 0.12s;
+        }
+        .choice-btn:hover { background: #e8f2ff; }
+        .choice-btn:active { transform: translateY(2px); box-shadow: none; }
+        .choice-btn.correct { background: var(--green); border-color: var(--green-dark); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
+        .choice-btn.wrong { background: var(--red); border-color: var(--red-dark); color: #fff; box-shadow: 0 3px 0 var(--red-dark); animation: shake 0.35s; }
+
+        /* KONTROL BUTONLARI */
+        .controls-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: 100%; }
+        .btn-action {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 11px;
+            font-size: clamp(12.5px, 1.28vw, 15px);
+            font-weight: 900;
+            cursor: pointer;
+            background: linear-gradient(180deg, #ffca28, var(--yellow));
+            color: #3d2800;
+            box-shadow: 0 3.5px 0 var(--yellow-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: transform 0.1s;
+        }
+        .btn-action:active { transform: translateY(3px); box-shadow: none; }
+        .btn-action:disabled { opacity: 0.45; cursor: default; transform: none; }
+        .btn-action.green { background: linear-gradient(180deg, #43a047, var(--green)); color: #fff; box-shadow: 0 3.5px 0 var(--green-dark); }
+        .btn-action.teal { background: linear-gradient(180deg, #0a9382, var(--emerald)); color: #fff; box-shadow: 0 3.5px 0 var(--emerald-dark); }
+        .btn-action.orange { background: linear-gradient(180deg, #ff9626, var(--orange)); color: #fff; box-shadow: 0 3.5px 0 var(--orange-dark); }
+        .btn-action.blue { background: linear-gradient(180deg, #1e7be0, var(--blue)); color: #fff; box-shadow: 0 3.5px 0 var(--blue-dark); }
+        .btn-action.red { background: linear-gradient(180deg, #ef4444, var(--red)); color: #fff; box-shadow: 0 3.5px 0 var(--red-dark); }
+
+        .post-bar {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            animation: popIn 0.28s ease;
+        }
+        .post-bar.visible { display: flex; }
+
+        /* BİLGİ KUTUSU MODALI */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 36, 56, 0.62);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 150;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-card {
+            background: #ffffff;
+            border: 4px solid var(--emerald);
+            border-radius: 22px;
+            padding: 22px 20px;
+            max-width: 540px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(0, 77, 64, 0.35);
+            animation: popIn 0.3s ease;
+        }
+        .modal-card h3 { color: var(--emerald); font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+        .modal-card p { color: var(--dark); font-size: 16px; font-weight: 700; line-height: 1.55; margin-bottom: 18px; }
+        .modal-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            top: 54px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 160;
+            background: var(--blue);
+            border: 2.5px solid var(--yellow);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-size: clamp(13px, 1.5vw, 15.5px);
+            font-weight: 800;
+            box-shadow: 0 8px 22px rgba(10, 61, 143, 0.32);
+            transition: all 0.25s ease;
+            text-align: center;
+            max-width: 90vw;
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #toast.ok { background: var(--green); border-color: #ffffff; }
+        #toast.err { background: var(--red); border-color: #ffedd5; }
+
+        @keyframes popIn { 0% { transform: scale(0.86); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        /* MOBİL VE TABLET UYUMU */
+        @media (max-width: 920px) {
+            .workspace-grid, .height-sliders { grid-template-columns: 1fr; }
+            .page-tabs { grid-template-columns: repeat(2, 1fr); }
+            .dm-cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .top-hud { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+            .creator-pill { grid-column: 1 / -1; grid-row: 1; }
+            .hud-left { grid-column: 1; grid-row: 2; }
+            .hud-right { grid-column: 2; grid-row: 2; }
+            .stage-head { padding: 6px 10px; }
+            #stage-title { display: none; }
+            .head-nav { margin-left: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="bg-bubbles" viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g opacity="0.24">
+            <circle cx="95" cy="115" r="46" fill="#ffffff"/>
+            <circle cx="1105" cy="130" r="56" fill="#ffffff"/>
+            <circle cx="155" cy="595" r="38" fill="#00796b" opacity="0.22"/>
+            <circle cx="1055" cy="580" r="48" fill="#1565c0" opacity="0.22"/>
+        </g>
+    </svg>
+    <div class="bottom-stripe"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ÜST HUD (İSİM KUTUSU TAM ORTADA) -->
+    <div class="top-hud">
+        <div class="hud-left">
+            <div class="hud-chip">📏 Adım: <span id="hud-step">1/15</span></div>
+        </div>
+        <div class="creator-pill">
+            <span class="creator-name">Bekir DEMİREL</span>
+            <a class="creator-insta" href="https://instagram.com/matejital_mt25" target="_blank" rel="noopener noreferrer">@matejital_mt25 ✔</a>
+        </div>
+        <div class="hud-right">
+            <div class="hud-chip">⭐ Puan: <span id="hud-score">0</span></div>
+            <button class="btn-sound" id="sound-btn" title="Sesi Aç/Kapat">🔊</button>
+        </div>
+    </div>
+
+    <!-- 4 BÖLÜM SEKMESİ (SAYFA SIRASINA GÖRE: S.154 → S.155 Merdiven → S.155 Etk.2 → S.156 Etk.2) -->
+    <div class="page-tabs" id="page-tabs"></div>
+
+    <!-- ANA OYUN SAHNESİ -->
+    <div id="stage-shell">
+        <div class="watermark">@matejital_mt25 • Bekir DEMİREL</div>
+
+        <div class="stage-head">
+            <div class="head-title">
+                <span class="prob-ribbon" id="prob-ribbon">Etkinlik 1 • a</span>
+                <span id="stage-title">Sınıf Kapısını Ölçelim</span>
+                <span class="page-pill" id="stage-page">Sayfa 154</span>
+            </div>
+            <div class="head-nav">
+                <button class="nav-mini" id="btn-prev" onclick="prevStep()">◀️ Önceki</button>
+                <button class="nav-mini" id="btn-next" onclick="nextStep()">Sonraki ▶️</button>
+            </div>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+
+        <!-- HIZLI SORU GEÇİŞ ŞERİDİ -->
+        <div class="sub-nav-strip" id="sub-nav-strip"></div>
+
+        <div class="stage-body" id="stage-body"></div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast">Bildirim</div>
+
+    <!-- KONTROLLÜ BİLGİ KUTUSU MODALI -->
+    <div class="modal-overlay" id="info-modal">
+        <div class="modal-card">
+            <h3>💡 Bilgi Kutusu</h3>
+            <p id="info-modal-text">...</p>
+            <div class="modal-btns">
+                <button class="btn-action blue" onclick="closeInfoModal()">Kapat ✖</button>
+                <button class="btn-action green" id="info-modal-next" onclick="closeInfoModal(); nextStep();">Sonraki Soru ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // NEŞELİ SES MOTORU (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let soundOn = true;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        document.getElementById('sound-btn').addEventListener('click', () => {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').innerText = soundOn ? '🔊' : '🔇';
+        });
+
+        function playSound(type) {
+            if (!soundOn) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                if (type === 'fanfare') {
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + i * 0.075);
+                        g.gain.setValueAtTime(0.22, now + i * 0.075);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.075 + 0.28);
+                        o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.29);
+                    });
+                    return;
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+
+                if (type === 'pop') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(460, now); osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
+                    gain.gain.setValueAtTime(0.13, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.095);
+                    osc.start(now); osc.stop(now + 0.1);
+                } else if (type === 'stepUp') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.1);
+                    gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+                    osc.start(now); osc.stop(now + 0.12);
+                } else if (type === 'stepDown') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(640, now); osc.frequency.exponentialRampToValueAtTime(380, now + 0.1);
+                    gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+                    osc.start(now); osc.stop(now + 0.12);
+                } else if (type === 'tick') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(820, now + 0.045);
+                    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.055);
+                    osc.start(now); osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(587.33, now); osc.frequency.setValueAtTime(880, now + 0.08);
+                    gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now); osc.stop(now + 0.26);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(210, now); osc.frequency.linearRampToValueAtTime(130, now + 0.24);
+                    gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+                    osc.start(now); osc.stop(now + 0.27);
+                }
+            } catch (e) {}
+        }
+
+        function parseDecTR(raw) {
+            const c = String(raw || '').trim().replace(/\s+/g, '').replace(',', '.');
+            if (c === '' || isNaN(Number(c))) return NaN;
+            return Number(c);
+        }
+        function isEq(raw, target) {
+            const v = parseDecTR(raw);
+            return !isNaN(v) && Math.abs(v - target) < 1e-5;
+        }
+        function fmtTR(val) {
+            const r = Math.round(val * 1e6) / 1e6;
+            const s = (Math.abs(r) < 1 && r !== 0)
+                ? r.toFixed(6).replace(/0+$/, '').replace(/\.$/, '')
+                : String(r);
+            return s.replace('.', ',');
+        }
+
+        // ==========================================
+        // 15 ADIMLIK TAM SAYFA & SORU SIRALI VERİTABANI (S.154 → S.155 → S.156)
+        // ==========================================
+        const STEPS = [
+            // --- SAYFA 154: ETKİNLİK 1 (a, b, c, ç, d) ---
+            { id: 'e1_a', sec: 0, page: 154, pill: '1-a', ribbon: 'Etkinlik 1 • a', title: 'Sınıf Kapısı Tahmin ve Ölçüm' },
+            { id: 'e1_bc', sec: 0, page: 154, pill: '1-b,c', ribbon: 'Etkinlik 1 • b & c', title: 'Farklı Birimler & Tam Sayı İfadesi' },
+            { id: 'e1_ch', sec: 0, page: 154, pill: '1-ç', ribbon: 'Etkinlik 1 • ç', title: 'Ondalık Gösterim Basamak Değerleri' },
+            { id: 'e1_d', sec: 0, page: 154, pill: '1-d', ribbon: 'Etkinlik 1 • d', title: 'Boy Ölçümü ve Birim Dönüşümü' },
+
+            // --- SAYFA 155: BİLGİ KUTUSU (MERDİVEN) ---
+            { id: 'ladder', sec: 1, page: 155, pill: 'Merdiven', ribbon: 'Bilgi Kutusu', title: 'Uzunluk Ölçme Birimleri Merdiveni' },
+
+            // --- SAYFA 155: ETKİNLİK 2 (a, b) ---
+            {
+                id: 'e2_a', sec: 2, page: 155, pill: '2-a', ribbon: 'Etkinlik 2 • a', title: 'Pencere Camının Kalınlığı',
+                q: 'a) Bir pencereye takılı olan camın kalınlığının hangi uzunluk ölçme birimi ile ifade edilmesinin daha uygun olacağını seçiniz.',
+                accept: ['mm'], model: 'glass',
+                note: 'Harika! Pencere camları çok ince olduğu için (genellikle 4 mm – 8 mm) <b>milimetre (mm)</b> ile ifade edilir!'
+            },
+            {
+                id: 'e2_b', sec: 2, page: 155, pill: '2-b', ribbon: 'Etkinlik 2 • b', title: '32 Sayfalık Hikâye Kitabının Kalınlığı',
+                q: 'b) 32 sayfalık bir hikâye kitabının kalınlığının hangi uzunluk ölçme birimi ile ifade edilmesinin daha uygun olacağını seçiniz.',
+                accept: ['mm'], model: 'book',
+                note: 'Doğru! 32 sayfalık (16 yapraklı) ince bir hikâye kitabının sırt kalınlığı birkaç milimetre (yaklaşık 3–5 mm) olduğundan <b>milimetre (mm)</b> en uygundur!'
+            },
+
+            // --- SAYFA 156: ETKİNLİK 2 (c, ç, d, e, f, g, ğ, h) ---
+            {
+                id: 'e2_c', sec: 3, page: 156, pill: '2-c', ribbon: 'Etkinlik 2 • c', title: 'Bir Köprünün Uzunluğu',
+                q: 'c) Bir köprünün uzunluğunun hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['m', 'km'], model: 'bridge',
+                note: 'Süper! Köprülerin uzunluğu genellikle <b>metre (m)</b> ile (çok uzun boğaz/asma köprülerinde ise <b>kilometre (km)</b> ile) ifade edilir!'
+            },
+            {
+                id: 'e2_ch', sec: 3, page: 156, pill: '2-ç', ribbon: 'Etkinlik 2 • ç', title: 'Bir Otomobilin Uzunluğu',
+                q: 'ç) Bir otomobilin uzunluğunun hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['m'], model: 'car',
+                note: 'Doğru! Bir otomobilin uzunluğu (yaklaşık 4 – 4,5 m) en uygun olarak <b>metre (m)</b> ile ifade edilir!'
+            },
+            {
+                id: 'e2_d', sec: 3, page: 156, pill: '2-d', ribbon: 'Etkinlik 2 • d', title: 'Bir Kalemin Boyu',
+                q: 'd) Bir kalemin boyunun hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['cm'], model: 'pencil',
+                note: 'Harika! Bir kurşun kalemin boyu (yaklaşık 15–18 cm) en uygun olarak <b>santimetre (cm)</b> ile ölçülür!'
+            },
+            {
+                id: 'e2_e', sec: 3, page: 156, pill: '2-e', ribbon: 'Etkinlik 2 • e', title: 'Bir Odanın Eni veya Boyu',
+                q: 'e) Bir odanın eninin veya boyunun hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['m'], model: 'room',
+                note: 'Süper! Odaların eni ve boyu (örneğin 4 m × 5 m) <b>metre (m)</b> ile ifade edilir!'
+            },
+            {
+                id: 'e2_f', sec: 3, page: 156, pill: '2-f', ribbon: 'Etkinlik 2 • f', title: 'Bir Akvaryumun Su Yüksekliği',
+                q: 'f) Bir akvaryumun su yüksekliğinin hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['cm', 'dm'], model: 'aquarium',
+                note: 'Harika! Ev akvaryumlarındaki su yüksekliği genellikle 30–50 cm (3–5 dm) aralığında olduğundan <b>santimetre (cm)</b> (veya <b>desimetre (dm)</b>) en uygundur!'
+            },
+            {
+                id: 'e2_g', sec: 3, page: 156, pill: '2-g', ribbon: 'Etkinlik 2 • g', title: 'Erzurum – Ankara Arası Mesafe',
+                q: 'g) Erzurum ile Ankara arasındaki mesafenin hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['km'], model: 'map',
+                note: 'Mükemmel! Şehirler arası uzun mesafeler (Erzurum–Ankara yaklaşık 875 km) <b>kilometre (km)</b> ile ifade edilir!'
+            },
+            {
+                id: 'e2_gh', sec: 3, page: 156, pill: '2-ğ', ribbon: 'Etkinlik 2 • ğ', title: 'Futbol Sahasının Çevre Uzunluğu',
+                q: 'ğ) Bir futbol sahasının çevre uzunluğunun hangi uzunluk ölçme birimi ile ifade edilmesi daha uygun olur?',
+                accept: ['m'], model: 'field',
+                note: 'Harika! Standart bir futbol sahasının çevresi yaklaşık 340–350 m olduğundan <b>metre (m)</b> en uygun birimdir!'
+            },
+            {
+                id: 'e2_h', sec: 3, page: 156, pill: '2-h', ribbon: 'Etkinlik 2 • h', title: 'Desimetre (dm) İçin İki Örnek'
+            }
+        ];
+
+        const SECTION_TABS = [
+            { sec: 0, label: '🚪 S.154 • Etk. 1 (a–d)', firstIdx: 0 },
+            { sec: 1, label: '🪜 S.155 • Merdiven', firstIdx: 4 },
+            { sec: 2, label: '🔍 S.155 • Etk. 2 (a–b)', firstIdx: 5 },
+            { sec: 3, label: '🌍 S.156 • Etk. 2 (c–h)', firstIdx: 7 }
+        ];
+
+        // ==========================================
+        // OYUN DURUMU
+        // ==========================================
+        let currentIdx = 0;
+        let score = 0;
+        let stepSolved = Array(STEPS.length).fill(false);
+        let currentModalNote = '';
+
+        const S = {
+            // S.154 a
+            doorEst: '',
+            doorTool: 'none', // 'none' | 'ruler' | 'tape'
+            doorMeasured: false,
+            // S.154 b & c
+            doorUnitView: 'm', // 'm' | 'dm' | 'cm' | 'mm'
+            e1bDone: false,
+            e1cDone: false,
+            // S.154 d (Boylar cm cinsinden)
+            myHeight: 154,
+            friendHeight: 148,
+            e1dDone: false,
+            // S.155 Merdiven
+            ladderTaskIdx: 0, // 0: 1 m -> cm, 1: 1 m -> mm, 2: 1 m -> km
+            ladderCurIdx: 3,  // 0:km, 1:hm, 2:dam, 3:m, 4:dm, 5:cm, 6:mm
+            ladderCurVal: 1,
+            ladderTasksDone: [false, false, false],
+            // Etkinlik 2 model inceleme durumları
+            e2Zoom: {},
+            // S.156 h (Desimetre 2 örnek)
+            dmPicked: []
+        };
+
+        const LADDER_UNITS = [
+            { sym: 'km', name: 'Kilometre' },
+            { sym: 'hm', name: 'Hektometre' },
+            { sym: 'dam', name: 'Dekametre' },
+            { sym: 'm', name: 'Metre' },
+            { sym: 'dm', name: 'Desimetre' },
+            { sym: 'cm', name: 'Santimetre' },
+            { sym: 'mm', name: 'Milimetre' }
+        ];
+
+        const LADDER_TASKS = [
+            { label: '1 m = ? cm', startIdx: 3, startVal: 1, targetIdx: 5 },
+            { label: '1 m = ? mm', startIdx: 3, startVal: 1, targetIdx: 6 },
+            { label: '1 m = ? km', startIdx: 3, startVal: 1, targetIdx: 0 }
+        ];
+
+        function buildTopTabs() {
+            const bar = document.getElementById('page-tabs');
+            bar.innerHTML = '';
+            SECTION_TABS.forEach(t => {
+                const secSteps = STEPS.map((st, idx) => ({ st, idx })).filter(x => x.st.sec === t.sec);
+                const allDone = secSteps.every(x => stepSolved[x.idx]);
+                const isAct = STEPS[currentIdx].sec === t.sec;
+                const btn = document.createElement('button');
+                btn.className = `page-tab ${isAct ? 'active' : ''} ${allDone ? 'done-p' : ''}`;
+                btn.innerHTML = `${t.label}${allDone ? ' ✓' : ''}`;
+                btn.onclick = () => jumpStep(t.firstIdx);
+                bar.appendChild(btn);
+            });
+        }
+
+        function buildSubNav() {
+            const strip = document.getElementById('sub-nav-strip');
+            strip.innerHTML = STEPS.map((st, idx) => `
+                <button class="sub-pill ${idx === currentIdx ? 'current' : ''} ${stepSolved[idx] ? 'solved' : ''}" onclick="jumpStep(${idx})">${st.pill}${stepSolved[idx] ? '✓' : ''}</button>
+            `).join('');
+        }
+
+        function updateHUD() {
+            const st = STEPS[currentIdx];
+            document.getElementById('hud-step').innerText = `${currentIdx + 1}/${STEPS.length}`;
+            document.getElementById('hud-score').innerText = score;
+            document.getElementById('prob-ribbon').innerText = st.ribbon;
+            document.getElementById('stage-title').innerText = st.title;
+            document.getElementById('stage-page').innerText = `Sayfa ${st.page}`;
+
+            const doneCnt = stepSolved.filter(Boolean).length;
+            document.getElementById('progress-bar').style.width = `${(doneCnt / STEPS.length) * 100}%`;
+
+            document.getElementById('btn-prev').disabled = (currentIdx === 0);
+            document.getElementById('btn-next').disabled = (currentIdx === STEPS.length - 1);
+            buildTopTabs();
+            buildSubNav();
+        }
+
+        function jumpStep(idx) {
+            initAudio();
+            playSound('tick');
+            currentIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
+            renderStep();
+        }
+        function prevStep() { if (currentIdx > 0) jumpStep(currentIdx - 1); }
+        function nextStep() {
+            if (currentIdx < STEPS.length - 1) jumpStep(currentIdx + 1);
+            else showFinalCelebration();
+        }
+
+        function renderStep() {
+            updateHUD();
+            const st = STEPS[currentIdx];
+            const body = document.getElementById('stage-body');
+            body.innerHTML = '';
+
+            if (st.id === 'e1_a') renderE1A(body);
+            else if (st.id === 'e1_bc') renderE1BC(body);
+            else if (st.id === 'e1_ch') renderE1CH(body);
+            else if (st.id === 'e1_d') renderE1D(body);
+            else if (st.id === 'ladder') renderLadderStep(body);
+            else if (st.id === 'e2_h') renderE2H(body);
+            else renderE2UnitStep(body, st);
+
+            body.scrollTop = 0;
+        }
+
+        // ==========================================
+        // 1) SAYFA 154 • ETKİNLİK 1 (a): SINIF KAPISI TAHMİN & ÖLÇÜM
+        // ==========================================
+        function buildDoorSVG(toolMode, unitLabel = '') {
+            return `<svg class="model-svg" viewBox="0 0 320 225" style="max-width:310px;">
+                <!-- Sınıf Duvarı & Zemin -->
+                <rect x="14" y="10" width="292" height="192" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="14" y="196" width="292" height="16" rx="4" fill="#94a3b8"/>
+
+                <!-- Kapı Kasası -->
+                <rect x="92" y="26" width="114" height="170" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                <!-- Kapı Gövdesi -->
+                <rect x="102" y="34" width="94" height="162" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <rect x="114" y="48" width="70" height="58" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+                <rect x="114" y="118" width="70" height="64" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+                <!-- Kapı Kolu -->
+                <circle cx="184" cy="112" r="5" fill="#fde047" stroke="#78350f" stroke-width="1.5"/>
+                <rect x="172" y="110" width="14" height="4" rx="2" fill="#fde047"/>
+                <text x="149" y="81" text-anchor="middle" font-size="11.5" font-weight="900" fill="#78350f">6-A SINIFI</text>
+
+                <!-- 30 cm Cetvel (Kısa Kalır!) -->
+                ${toolMode === 'ruler' ? `
+                    <rect x="218" y="168" width="16" height="28" rx="2" fill="#fde047" stroke="#a16207" stroke-width="1.8"/>
+                    <text x="242" y="186" font-size="11" font-weight="900" fill="#b91c1c">30 cm (Çok kısa!)</text>
+                ` : ''}
+
+                <!-- Şerit Metre (Tam Kapıyı Ölçer) -->
+                ${toolMode === 'tape' ? `
+                    <rect x="218" y="34" width="14" height="162" rx="2" fill="#fde047" stroke="#a16207" stroke-width="1.8"/>
+                    ${Array.from({ length: 16 }, (_, i) => `<line x1="218" y1="${40 + i * 10}" x2="225" y2="${40 + i * 10}" stroke="#78350f" stroke-width="1.2"/>`).join('')}
+                    <rect x="238" y="96" width="66" height="28" rx="8" fill="#15803d"/>
+                    <text x="271" y="114" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${unitLabel || '215 cm'}</text>
+                ` : ''}
+            </svg>`;
+        }
+
+        function renderE1A(body) {
+            const solved = stepSolved[0];
+            const diff = S.doorEst ? Math.abs(215 - Number(S.doorEst)) : null;
+
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🚪 <b>Etkinlik 1 • a (Sayfa 154):</b> Kullanılacak Malzemeler: <b>30 cm uzunluğunda cetvel, şerit metre</b>.<br>
+                        <b>a) Sınıfınızdaki kapının yüksekliğini tahmin ediniz. Daha sonra uygun ölçme aracıyla ölçerek tahmininizle karşılaştırınız.</b>
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">🚪 Sınıf Kapısı Ölçüm Laboratuvarı</span>
+                            <span class="pill-stat">${S.doorMeasured ? 'Ölçüm: 215 cm (2,15 m)' : 'Önce Tahmin Et!'}</span>
+                        </div>
+                        ${buildDoorSVG(S.doorTool, '215 cm')}
+                        <div class="controls-row">
+                            <button class="btn-action" onclick="tryDoorTool('ruler')" ${!S.doorEst ? 'disabled' : ''}>📏 30 cm Cetvel ile Dene</button>
+                            <button class="btn-action teal" onclick="tryDoorTool('tape')" ${!S.doorEst ? 'disabled' : ''}>📐 Şerit Metre ile Ölç</button>
+                        </div>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${S.doorEst ? 'solved' : ''}">
+                                <div class="sub-q">1) Sınıf kapısının yüksekliğini <b>santimetre (cm)</b> cinsinden tahmin edip yazınız:</div>
+                                <div class="ans-form">
+                                    <input class="ans-input ${S.doorEst ? 'ok-inp' : ''}" id="door-est-in" type="text" inputmode="numeric" placeholder="Örn: 200" value="${S.doorEst}" ${S.doorEst ? 'disabled' : ''} onkeydown="if(event.key==='Enter')saveDoorEst()">
+                                    <span class="ans-unit">cm</span>
+                                    <button class="mini-check-btn" onclick="saveDoorEst()" ${S.doorEst ? 'disabled' : ''}>${S.doorEst ? '✅ Kaydedildi' : 'Tahmini Kaydet'}</button>
+                                </div>
+                            </div>
+
+                            <div class="sub-step ${!S.doorEst ? 'locked' : ''} ${S.doorMeasured ? 'solved' : ''}">
+                                <div class="sub-q">2) Soldaki araçlardan <b>uygun ölçme aracını</b> seçerek kapıyı ölçünüz ve tahmininizle karşılaştırınız:</div>
+                                <div style="font-size:14px; font-weight:800; color:${S.doorMeasured ? 'var(--green-dark)' : '#475569'}; line-height:1.45;">
+                                    ${S.doorMeasured
+                                        ? `✅ <b>Şerit metre</b> ile ölçtük: Gerçek yükseklik <b>215 cm (2,15 m)</b>.<br>Senin tahminin: <b>${S.doorEst} cm</b> → Fark: <b>${diff} cm</b>!`
+                                        : (S.doorTool === 'ruler'
+                                            ? '⚠️ 30 cm cetvel kapı için çok kısa! Şimdi <b>Şerit Metre</b> ile ölçelim.'
+                                            : '👆 Soldan bir ölçme aracı seçip kapıyı ölçünüz.')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar('Harika! Kapı yüksekliği gibi 1 metreden büyük uzunlukları ölçerken 30 cm cetvel yerine <b>şerit metre</b> kullanmak çok daha uygun ve hatasızdır!');
+        }
+
+        function saveDoorEst() {
+            initAudio();
+            const inp = document.getElementById('door-est-in');
+            const v = parseDecTR(inp.value);
+            if (!isNaN(v) && v >= 50 && v <= 500) {
+                S.doorEst = String(Math.round(v));
+                playSound('tick');
+                showToast('📝 Tahminin kaydedildi! Şimdi soldan uygun ölçme aracını seç.', 'ok');
+                renderStep();
+            } else {
+                playSound('wrong'); inp.classList.add('err-inp'); setTimeout(() => inp.classList.remove('err-inp'), 380);
+                showToast('✖ Lütfen 50 ile 500 cm arasında makul bir tahmin yazınız!', 'err');
+            }
+        }
+        function tryDoorTool(t) {
+            initAudio();
+            S.doorTool = t;
+            if (t === 'ruler') {
+                playSound('wrong');
+                showToast('📏 30 cm cetvel kapı için çok kısa kaldı! Şerit metreyi deneyelim.', 'err');
+            } else {
+                S.doorMeasured = true;
+                completeStep('Harika! Şerit metre ile sınıf kapısını <b>215 cm (2,15 m)</b> olarak ölçtük ve tahmininle karşılaştırdık!');
+            }
+            renderStep();
+        }
+
+        // ==========================================
+        // 2) SAYFA 154 • ETKİNLİK 1 (b & c): FARKLI BİRİMLER & TAM SAYI
+        // ==========================================
+        function renderE1BC(body) {
+            const solved = stepSolved[1];
+            const views = { m: '2,15 m', dm: '21,5 dm', cm: '215 cm', mm: '2150 mm' };
+
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🚪 <b>Etkinlik 1 • b &amp; c (Sayfa 154):</b> Ölçtüğümüz sınıf kapısının yüksekliğini farklı birimlerde inceleyelim ve aşağıdaki soruları cevaplayalım.
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">🔄 Kapı Yüksekliği Birim Dönüştürücü</span>
+                            <span class="pill-stat">Gösterim: ${views[S.doorUnitView]}</span>
+                        </div>
+                        ${buildDoorSVG('tape', views[S.doorUnitView])}
+                        <div class="controls-row">
+                            ${['m', 'dm', 'cm', 'mm'].map(u => `
+                                <button class="btn-action ${S.doorUnitView === u ? 'orange' : 'blue'}" onclick="setDoorView('${u}')">${u}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${S.e1bDone ? 'solved' : ''}">
+                                <div class="sub-q"><b>b)</b> Kapının yüksekliği farklı uzunluk ölçme birimleri kullanılarak ifade edilebilir mi?</div>
+                                <div class="choice-row">
+                                    <button class="choice-btn ${S.e1bDone ? 'correct' : ''}" onclick="checkE1BC('b', true, this)">Evet, aynı uzunluk farklı birimlerle ifade edilebilir.</button>
+                                    <button class="choice-btn" onclick="checkE1BC('b', false, this)">Hayır, her nesne yalnızca tek bir birimle yazılabilir.</button>
+                                </div>
+                            </div>
+
+                            <div class="sub-step ${!S.e1bDone ? 'locked' : ''} ${S.e1cDone ? 'solved' : ''}">
+                                <div class="sub-q"><b>c)</b> Sınıf kapısının yüksekliğinin (2,15 m) bir <b>tam sayı</b> olması için hangi uzunluk ölçme birimi ile ifade edilebilir?</div>
+                                <div class="choice-row">
+                                    <button class="choice-btn" onclick="checkE1BC('c', false, this)">Metre (m) veya Kilometre (km)</button>
+                                    <button class="choice-btn" onclick="checkE1BC('c', false, this)">Desimetre (dm)</button>
+                                    <button class="choice-btn ${S.e1cDone ? 'correct' : ''}" onclick="checkE1BC('c', true, this)">Santimetre (cm) veya Milimetre (mm)</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar('Süper! Aynı kapı yüksekliği <b>2,15 m = 21,5 dm = 215 cm = 2150 mm</b> şeklinde farklı birimlerle ifade edilebilir. Tam sayı olarak yazmak için <b>cm</b> veya <b>mm</b> kullanılabilir!');
+        }
+
+        function setDoorView(u) { initAudio(); playSound('tick'); S.doorUnitView = u; renderStep(); }
+        function checkE1BC(part, ok, btn) {
+            initAudio();
+            if ((part === 'b' && S.e1bDone) || (part === 'c' && S.e1cDone)) return;
+            if (ok) {
+                score += 20;
+                if (part === 'b') { S.e1bDone = true; playSound('correct'); launchConfetti('mini'); }
+                else { S.e1cDone = true; completeStep('Süper! Aynı kapı yüksekliği <b>2,15 m = 21,5 dm = 215 cm = 2150 mm</b> şeklinde ifade edilir; tam sayı olması için <b>cm</b> veya <b>mm</b> seçilebilir!'); }
+                renderStep();
+            } else {
+                playSound('wrong'); btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 380);
+                showToast('✖ Soldaki birim butonlarına tıklayarak sayıları inceleyelim!', 'err');
+            }
+        }
+
+        // ==========================================
+        // 3) SAYFA 154 • ETKİNLİK 1 (ç): ONDALIK BASAMAK DEĞERLERİ
+        // ==========================================
+        function renderE1CH(body) {
+            const solved = stepSolved[2];
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🔢 <b>Etkinlik 1 • ç (Sayfa 154):</b> Sınıf kapısının yüksekliğinin ondalık gösterimle (<b>2,15 m</b>) ifade edildiği bir durumda bu gösterimin <b>basamak değerleri</b> farklı uzunluk ölçme birimleri ile ilişkilendirilebilir mi?
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">🔢 2,15 m Basamak Tablosu</span>
+                            <span class="pill-stat">${solved ? '2 m + 1 dm + 5 cm ✅' : 'Rakamları Birimlerle Eşleştir'}</span>
+                        </div>
+                        <div class="digit-banner">
+                            <div class="d-tile t-m">2</div>
+                            <div class="d-comma">,</div>
+                            <div class="d-tile t-dm">1</div>
+                            <div class="d-tile t-cm">5</div>
+                            <div class="d-unit">m</div>
+                        </div>
+                        ${solved ? `
+                            <div style="background:#dcfce7; border:2px solid var(--green); border-radius:11px; padding:8px 14px; font-weight:900; color:var(--green-dark); text-align:center;">
+                                🟦 2 metre + 🟩 1 desimetre + 🟧 5 santimetre = 2,15 m
+                            </div>
+                        ` : `
+                            <div style="font-size:13px; font-weight:800; color:#475569; text-align:center;">
+                                Birler, onda birler ve yüzde birler basamağındaki her rakam hangi uzunluk birimine karşılık gelir?
+                            </div>
+                        `}
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${solved ? 'solved' : ''}">
+                                <div class="sub-q"><b>2,15 m</b> ondalık gösterimindeki her rakamı temsil ettiği uzunluk birimiyle eşleştiriniz:</div>
+                                <div class="ans-form" style="flex-direction:column; align-items:flex-start; gap:8px;">
+                                    <div class="ans-form">
+                                        <span style="font-weight:900; color:#0284c7;">🟦 2 (Birler basamağı) →</span>
+                                        <select class="ans-select" id="ch-u1" ${solved ? 'disabled' : ''}>
+                                            <option value="">Birim seç</option>
+                                            <option value="m" ${solved ? 'selected' : ''}>metre (m)</option>
+                                            <option value="dm">desimetre (dm)</option>
+                                            <option value="cm">santimetre (cm)</option>
+                                            <option value="mm">milimetre (mm)</option>
+                                        </select>
+                                    </div>
+                                    <div class="ans-form">
+                                        <span style="font-weight:900; color:#16a34a;">🟩 1 (Onda birler basamağı) →</span>
+                                        <select class="ans-select" id="ch-u2" ${solved ? 'disabled' : ''}>
+                                            <option value="">Birim seç</option>
+                                            <option value="m">metre (m)</option>
+                                            <option value="dm" ${solved ? 'selected' : ''}>desimetre (dm)</option>
+                                            <option value="cm">santimetre (cm)</option>
+                                            <option value="mm">milimetre (mm)</option>
+                                        </select>
+                                    </div>
+                                    <div class="ans-form">
+                                        <span style="font-weight:900; color:#f57c00;">🟧 5 (Yüzde birler basamağı) →</span>
+                                        <select class="ans-select" id="ch-u3" ${solved ? 'disabled' : ''}>
+                                            <option value="">Birim seç</option>
+                                            <option value="m">metre (m)</option>
+                                            <option value="dm">desimetre (dm)</option>
+                                            <option value="cm" ${solved ? 'selected' : ''}>santimetre (cm)</option>
+                                            <option value="mm">milimetre (mm)</option>
+                                        </select>
+                                    </div>
+                                    <button class="mini-check-btn" onclick="checkE1CH()" ${solved ? 'disabled' : ''}>${solved ? '✅ Eşleştirme Doğru' : 'Kontrol Et'}</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar('Mükemmel! Ondalık gösterimdeki her basamak bir alt uzunluk birimine karşılık gelir: <b>2,15 m = 2 m + 1 dm + 5 cm</b>!');
+        }
+
+        function checkE1CH() {
+            initAudio(); if (stepSolved[2]) return;
+            const u1 = document.getElementById('ch-u1').value;
+            const u2 = document.getElementById('ch-u2').value;
+            const u3 = document.getElementById('ch-u3').value;
+            if (u1 === 'm' && u2 === 'dm' && u3 === 'cm') {
+                completeStep('Mükemmel! <b>2,15 m</b> gösteriminde birler basamağı <b>metre</b>, onda birler <b>desimetre</b>, yüzde birler <b>santimetre</b> ile ilişkilidir!');
+                renderStep();
+            } else {
+                playSound('wrong');
+                showToast('✖ Tekrar deneyelim!', 'err');
+            }
+        }
+
+        // ==========================================
+        // 4) SAYFA 154 • ETKİNLİK 1 (d): BOY ÖLÇÜM STANDI
+        // ==========================================
+        function buildHeightWallSVG() {
+            const gY = 198;
+            const scale = 0.85; // 185 cm -> 157 px
+            const h1 = S.myHeight * scale;
+            const h2 = S.friendHeight * scale;
+
+            return `<svg class="model-svg" viewBox="0 0 340 215" style="max-width:335px;">
+                <rect x="14" y="10" width="312" height="194" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="14" y="${gY}" width="312" height="12" rx="4" fill="#94a3b8"/>
+
+                <!-- Duvar Boy Cetveli -->
+                <rect x="26" y="22" width="26" height="${gY - 22}" fill="#fde047" stroke="#a16207" stroke-width="1.8"/>
+                ${[100, 120, 140, 160, 180].map(cm => {
+                    const y = gY - cm * scale;
+                    return `<line x1="26" y1="${y}" x2="52" y2="${y}" stroke="#78350f" stroke-width="1.4"/>
+                            <text x="56" y="${y + 4}" font-size="9.5" font-weight="900" fill="#64748b">${cm}</text>`;
+                }).join('')}
+
+                <!-- 1. Öğrenci (Sen) -->
+                <line x1="52" y1="${gY - h1}" x2="155" y2="${gY - h1}" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>
+                <g transform="translate(128, ${gY - h1})">
+                    <circle cx="0" cy="14" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.8"/>
+                    <rect x="-14" y="27" width="28" height="${Math.max(24, h1 - 56)}" rx="8" fill="#0284c7"/>
+                    <rect x="-11" y="${Math.max(51, h1 - 29)}" width="8" height="29" rx="3" fill="#1e3a5f"/>
+                    <rect x="3" y="${Math.max(51, h1 - 29)}" width="8" height="29" rx="3" fill="#1e3a5f"/>
+                </g>
+                <text x="128" y="${gY - h1 - 6}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0369a1">Sen: ${S.myHeight} cm</text>
+
+                <!-- 2. Öğrenci (Arkadaşın) -->
+                <line x1="52" y1="${gY - h2}" x2="262" y2="${gY - h2}" stroke="#db2777" stroke-width="1.8" stroke-dasharray="4,3"/>
+                <g transform="translate(238, ${gY - h2})">
+                    <circle cx="0" cy="14" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.8"/>
+                    <rect x="-14" y="27" width="28" height="${Math.max(24, h2 - 56)}" rx="8" fill="#db2777"/>
+                    <rect x="-11" y="${Math.max(51, h2 - 29)}" width="8" height="29" rx="3" fill="#1e3a5f"/>
+                    <rect x="3" y="${Math.max(51, h2 - 29)}" width="8" height="29" rx="3" fill="#1e3a5f"/>
+                </g>
+                <text x="238" y="${gY - h2 - 6}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#be185d">Arkadaşın: ${S.friendHeight} cm</text>
+            </svg>`;
+        }
+
+        function renderE1D(body) {
+            const solved = stepSolved[3];
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🧍‍♂️🧍‍♀️ <b>Etkinlik 1 • d (Sayfa 154):</b> Mevcut ölçme aletlerini kullanarak kendi boyunuzu ve sıra arkadaşınızın boyunu ölçünüz. Bu ölçüm sonuçlarını <b>farklı uzunluk ölçme birimleriyle</b> ifade ediniz.
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">📏 Boy Ölçüm Standı</span>
+                            <span class="pill-stat">Sen: ${S.myHeight} cm • Arkadaşın: ${S.friendHeight} cm</span>
+                        </div>
+                        ${buildHeightWallSVG()}
+                        <div class="height-sliders">
+                            <div class="h-ctrl">
+                                <span style="color:#0369a1;">🧑 Senin Boyun: <b>${S.myHeight} cm</b></span>
+                                <input type="range" min="120" max="185" value="${S.myHeight}" ${solved ? 'disabled' : ''} oninput="updateHeights('me', this.value)">
+                            </div>
+                            <div class="h-ctrl">
+                                <span style="color:#be185d;">👧 Arkadaşının Boyu: <b>${S.friendHeight} cm</b></span>
+                                <input type="range" min="120" max="185" value="${S.friendHeight}" ${solved ? 'disabled' : ''} oninput="updateHeights('fr', this.value)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${solved ? 'solved' : ''}">
+                                <div class="sub-q">Ölçtüğün boyları <b>metre (m)</b> ve <b>milimetre (mm)</b> cinsinden yazınız:</div>
+                                <div class="ans-form">
+                                    <span style="font-weight:900; color:#0369a1; min-width:118px;">Sen (${S.myHeight} cm) =</span>
+                                    <input class="ans-input ${solved ? 'ok-inp' : ''}" id="h-me-m" style="width:88px;" type="text" inputmode="decimal" placeholder="?" value="${solved ? fmtTR(S.myHeight / 100) : ''}" ${solved ? 'disabled' : ''}>
+                                    <span class="ans-unit">m</span>
+                                </div>
+                                <div class="ans-form">
+                                    <span style="font-weight:900; color:#be185d; min-width:118px;">Arkadaşın (${S.friendHeight} cm) =</span>
+                                    <input class="ans-input ${solved ? 'ok-inp' : ''}" id="h-fr-mm" style="width:88px;" type="text" inputmode="numeric" placeholder="?" value="${solved ? S.friendHeight * 10 : ''}" ${solved ? 'disabled' : ''} onkeydown="if(event.key==='Enter')checkE1D()">
+                                    <span class="ans-unit">mm</span>
+                                    <button class="mini-check-btn" onclick="checkE1D()" ${solved ? 'disabled' : ''}>${solved ? '✅ Doğru' : 'Kontrol Et'}</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar(`Harika! <b>${S.myHeight} cm = ${fmtTR(S.myHeight / 100)} m</b> ve <b>${S.friendHeight} cm = ${S.friendHeight * 10} mm</b>! Şimdi Sayfa 155'teki Uzunluk Ölçme Merdiveni'ne geçelim!`);
+        }
+
+        function updateHeights(who, val) {
+            if (who === 'me') S.myHeight = Number(val);
+            else S.friendHeight = Number(val);
+            renderStep();
+        }
+        function checkE1D() {
+            initAudio(); if (stepSolved[3]) return;
+            const i1 = document.getElementById('h-me-m');
+            const i2 = document.getElementById('h-fr-mm');
+            const ok1 = isEq(i1.value, S.myHeight / 100);
+            const ok2 = isEq(i2.value, S.friendHeight * 10);
+            if (ok1 && ok2) {
+                S.e1dDone = true;
+                completeStep(`Harika! <b>${S.myHeight} cm = ${fmtTR(S.myHeight / 100)} m</b> ve <b>${S.friendHeight} cm = ${S.friendHeight * 10} mm</b>!`);
+                renderStep();
+            } else {
+                playSound('wrong');
+                if (!ok1) { i1.classList.add('err-inp'); setTimeout(() => i1.classList.remove('err-inp'), 380); }
+                if (!ok2) { i2.classList.add('err-inp'); setTimeout(() => i2.classList.remove('err-inp'), 380); }
+                showToast('✖ Tekrar deneyelim!', 'err');
+            }
+        }
+
+        // ==========================================
+        // 5) SAYFA 155 • BİLGİ KUTUSU (7 BASAMAKLI MERDİVEN)
+        // ==========================================
+        function buildLadderSVG(curIdx, targetIdx) {
+            let svg = `<svg class="ladder-svg" viewBox="0 0 460 278" xmlns="http://www.w3.org/2000/svg">`;
+            const stepW = 58, stepH = 31;
+
+            // Sol çıkış okları (÷10) ve sağ iniş okları (×10)
+            svg += `<text x="64" y="24" font-size="12.5" font-weight="900" fill="#dc2626">⬆️ Yukarı Çık: ÷ 10</text>`;
+            svg += `<text x="396" y="24" text-anchor="end" font-size="12.5" font-weight="900" fill="#7c3aed">⬇️ Aşağı İn: × 10</text>`;
+
+            for (let i = 0; i < 7; i++) {
+                const u = LADDER_UNITS[i];
+                const x = 18 + i * 58;
+                const y = 36 + i * 32;
+                const isCur = (i === curIdx);
+                const isTgt = (i === targetIdx);
+                const fill = isCur ? '#f59e0b' : (i < 3 ? '#0e7490' : (i === 3 ? '#00796b' : '#b45309'));
+
+                svg += `<g class="l-step ${isCur ? 'active-step' : ''}" onclick="clickLadderStep(${i})">`;
+                svg += `<rect x="${x}" y="${y}" width="84" height="30" rx="7" fill="${fill}" stroke="${isCur ? '#ffffff' : (isTgt ? '#e11d48' : '#0f172a')}" stroke-width="${isCur || isTgt ? 3 : 1.8}"/>`;
+                svg += `<text x="${x + 42}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${u.sym} (${u.name.slice(0, 4)}.)</text>`;
+                if (isCur) {
+                    svg += `<text x="${x + 42}" y="${y - 4}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">📍 BURADA</text>`;
+                } else if (isTgt) {
+                    svg += `<text x="${x + 42}" y="${y - 4}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#d92638">🎯 HEDEF</text>`;
+                }
+                svg += `</g>`;
+            }
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function renderLadderStep(body) {
+            const task = LADDER_TASKS[S.ladderTaskIdx];
+            const reached = (S.ladderCurIdx === task.targetIdx);
+            const allDone = stepSolved[4];
+
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🪜 <b>Bilgi Kutusu (Sayfa 155):</b> Uzunluk ölçme temel birimi <b>metredir (m)</b>. Alt basamaktaki birimi üst basamağa dönüştürürken her basamakta <b>10 ile bölünür</b>, üst basamaktaki birimi alt basamağa dönüştürürken her basamakta <b>10 ile çarpılır</b>.
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">🪜 7 Basamaklı Uzunluk Merdiveni</span>
+                            <span class="pill-stat">Görev ${S.ladderTaskIdx + 1}/3: ${task.label}</span>
+                        </div>
+                        ${buildLadderSVG(S.ladderCurIdx, task.targetIdx)}
+                        <div class="controls-row">
+                            <button class="btn-action red" onclick="moveLadder(-1)" ${S.ladderCurIdx <= 0 || reached ? 'disabled' : ''}>⬆️ Yukarı Çık (÷ 10)</button>
+                            <button class="btn-action teal" onclick="moveLadder(1)" ${S.ladderCurIdx >= 6 || reached ? 'disabled' : ''}>⬇️ Aşağı İn (× 10)</button>
+                        </div>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${reached ? 'solved' : ''}">
+                                <div class="sub-q">Merdivende yukarı/aşağı inerek dönüşümü tamamlayınız: <b>${task.label}</b></div>
+                                <div class="conv-live ${reached ? 'reached' : ''}">${fmtTR(S.ladderCurVal)} ${LADDER_UNITS[S.ladderCurIdx].sym}</div>
+                                <div class="controls-row">
+                                    ${LADDER_TASKS.map((t, i) => `
+                                        <button class="btn-action ${S.ladderTaskIdx === i ? 'orange' : (S.ladderTasksDone[i] ? 'green' : 'blue')}" style="padding:5px 10px; font-size:12.5px;" onclick="pickLadderTask(${i})">
+                                            ${t.label}${S.ladderTasksDone[i] ? ' ✓' : ''}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="book-info-box">
+                                <span class="book-info-tag">📘 BİLGİ KUTUSU (Sayfa 155)</span><br>
+                                • Ast katlar: <b>dm, cm, mm</b> • Üst katlar: <b>dam, hm, km</b><br>
+                                • <b>1 m = 10 dm</b> • <b>1 m = 100 cm</b> • <b>1 m = 1000 mm</b> • <b>1 m = 0,001 km</b>
+                            </div>
+                        </div>
+                        <div class="post-bar ${allDone ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (allDone) showPostBar('Harika! Merdivende her adımda <b>×10</b> ve <b>÷10</b> kuralını uygulayarak tüm temel eşitlikleri doğruladın!');
+        }
+
+        function pickLadderTask(idx) {
+            initAudio(); playSound('tick');
+            S.ladderTaskIdx = idx;
+            S.ladderCurIdx = LADDER_TASKS[idx].startIdx;
+            S.ladderCurVal = LADDER_TASKS[idx].startVal;
+            renderStep();
+        }
+        function clickLadderStep(idx) {
+            if (idx === S.ladderCurIdx + 1) moveLadder(1);
+            else if (idx === S.ladderCurIdx - 1) moveLadder(-1);
+        }
+        function moveLadder(dir) {
+            initAudio();
+            const task = LADDER_TASKS[S.ladderTaskIdx];
+            if (S.ladderCurIdx === task.targetIdx) return;
+            const needed = task.targetIdx > S.ladderCurIdx ? 1 : -1;
+            if (dir !== needed) {
+                playSound('wrong');
+                showToast('✖ Hedef basamağın yönüne dikkat edelim!', 'err');
+                return;
+            }
+            S.ladderCurIdx += dir;
+            S.ladderCurVal = dir === 1 ? S.ladderCurVal * 10 : S.ladderCurVal / 10;
+            playSound(dir === 1 ? 'stepDown' : 'stepUp');
+            launchConfetti('mini');
+
+            if (S.ladderCurIdx === task.targetIdx) {
+                S.ladderTasksDone[S.ladderTaskIdx] = true;
+                score += 20;
+                if (S.ladderTasksDone.every(Boolean)) {
+                    completeStep('Harika! <b>1 m = 100 cm</b>, <b>1 m = 1000 mm</b> ve <b>1 m = 0,001 km</b> dönüşümlerini merdiven üzerinde başarıyla tamamladın!');
+                } else {
+                    playSound('correct');
+                    showToast('🎉 Doğru! Diğer dönüşüm görevini de dene!', 'ok');
+                }
+            }
+            renderStep();
+        }
+
+        // ==========================================
+        // 6–14) SAYFA 155–156 • ETKİNLİK 2 (a–ğ): HER SORUYA ÖZEL CANLI MODELLEME
+        // ==========================================
+        function buildE2ModelSVG(modelKey, zoomed) {
+            if (modelKey === 'glass') {
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('glass')" style="cursor:pointer;">
+                    <!-- Pencere Çerçevesi -->
+                    <rect x="26" y="18" width="144" height="148" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                    <rect x="38" y="30" width="56" height="124" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                    <rect x="102" y="30" width="56" height="124" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                    <line x1="46" y1="48" x2="72" y2="74" stroke="#ffffff" stroke-width="3" opacity="0.8"/>
+                    <!-- Büyüteçle Cam Kesit Kalınlığı -->
+                    <line x1="158" y1="88" x2="225" y2="88" stroke="#d92638" stroke-width="2" stroke-dasharray="4,3"/>
+                    <circle cx="288" cy="92" r="66" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="276" y="32" width="${zoomed ? 24 : 14}" height="120" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2"/>
+                    <line x1="256" y1="92" x2="274" y2="92" stroke="#d92638" stroke-width="2.5"/>
+                    <line x1="${zoomed ? 302 : 292}" y1="92" x2="322" y2="92" stroke="#d92638" stroke-width="2.5"/>
+                    <text x="288" y="175" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">🔍 Cam Kesit Kalınlığı</text>
+                </svg>`;
+            }
+            if (modelKey === 'book') {
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('book')" style="cursor:pointer;">
+                    <!-- 32 Sayfalık İnce Hikâye Kitabı -->
+                    <polygon points="40,115 170,60 250,92 120,148" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                    <polygon points="40,115 120,148 120,158 40,125" fill="#fefce8" stroke="#78350f" stroke-width="2"/>
+                    <polygon points="120,148 250,92 250,102 120,158" fill="#fef9c3" stroke="#78350f" stroke-width="2"/>
+                    <text x="145" y="108" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff" transform="rotate(-22 145 108)">HİKÂYE (32 SAYFA)</text>
+                    <!-- Kalınlık Vurgusu -->
+                    <line x1="262" y1="88" x2="262" y2="108" stroke="#d92638" stroke-width="3"/>
+                    <text x="314" y="102" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b91c1c">${zoomed ? 'İnce sırt kalınlığı!' : 'Kitap kalınlığı'}</text>
+                </svg>`;
+            }
+            if (modelKey === 'bridge') {
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('bridge')" style="cursor:pointer;">
+                    <rect x="10" y="128" width="360" height="46" rx="8" fill="#38bdf8"/>
+                    <!-- Kuleler -->
+                    <rect x="88" y="34" width="14" height="114" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+                    <rect x="278" y="34" width="14" height="114" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+                    <!-- Halatlar -->
+                    <path d="M 14,104 Q 55,96 95,40 Q 190,126 285,40 Q 325,96 366,104" fill="none" stroke="#991b1b" stroke-width="3"/>
+                    <!-- Yol Tabliyesi -->
+                    <rect x="10" y="104" width="360" height="12" fill="#334155"/>
+                    <!-- Hareketli Araba -->
+                    <g transform="translate(${zoomed ? 210 : 120}, 92)">
+                        <rect x="0" y="4" width="24" height="9" rx="3" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+                        <circle cx="5" cy="13" r="3" fill="#0f172a"/><circle cx="19" cy="13" r="3" fill="#0f172a"/>
+                    </g>
+                    <!-- Ölçü Oku -->
+                    <line x1="16" y1="158" x2="364" y2="158" stroke="#0f172a" stroke-width="2.4"/>
+                    <text x="190" y="152" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">🌉 Köprünün Uzunluğu</text>
+                </svg>`;
+            }
+            if (modelKey === 'car') {
+                return `<svg class="model-svg" viewBox="0 0 380 175" onclick="toggleE2Zoom('car')" style="cursor:pointer;">
+                    <rect x="20" y="130" width="340" height="18" rx="6" fill="#64748b"/>
+                    <!-- Otomobil -->
+                    <path d="M 76,102 L 108,64 L 228,64 L 266,102 L 306,108 L 306,126 L 68,126 L 68,108 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                    <polygon points="116,70 168,70 168,100 92,100" fill="#bae6fd" stroke="#0f172a" stroke-width="1.8"/>
+                    <polygon points="178,70 222,70 250,100 178,100" fill="#bae6fd" stroke="#0f172a" stroke-width="1.8"/>
+                    ${zoomed ? `<polygon points="306,112 362,96 362,130" fill="#fde047" opacity="0.55"/>` : ''}
+                    <circle cx="118" cy="128" r="18" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/><circle cx="118" cy="128" r="7" fill="#cbd5e1"/>
+                    <circle cx="256" cy="128" r="18" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/><circle cx="256" cy="128" r="7" fill="#cbd5e1"/>
+                    <!-- Uzunluk Çizgisi -->
+                    <line x1="68" y1="36" x2="306" y2="36" stroke="#d92638" stroke-width="2.6"/>
+                    <line x1="68" y1="28" x2="68" y2="44" stroke="#d92638" stroke-width="2.6"/>
+                    <line x1="306" y1="28" x2="306" y2="44" stroke="#d92638" stroke-width="2.6"/>
+                    <text x="187" y="28" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b91c1c">🚗 Otomobilin Uzunluğu</text>
+                </svg>`;
+            }
+            if (modelKey === 'pencil') {
+                return `<svg class="model-svg" viewBox="0 0 380 165" onclick="toggleE2Zoom('pencil')" style="cursor:pointer;">
+                    <!-- Kalem -->
+                    <rect x="48" y="54" width="24" height="24" rx="4" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+                    <rect x="72" y="54" width="16" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                    <rect x="88" y="54" width="198" height="24" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+                    <polygon points="286,54 328,66 286,78" fill="#fed7aa" stroke="#92400e" stroke-width="2"/>
+                    <polygon points="314,62 328,66 314,70" fill="#1e293b"/>
+                    <!-- Altında Cetvel -->
+                    <g transform="translate(0, ${zoomed ? -8 : 8})">
+                        <rect x="44" y="102" width="292" height="30" rx="4" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+                        ${Array.from({ length: 19 }, (_, i) => `<line x1="${50 + i * 15}" y1="102" x2="${50 + i * 15}" y2="${i % 5 === 0 ? 118 : 112}" stroke="#78350f" stroke-width="1.5"/>`).join('')}
+                        <text x="190" y="127" text-anchor="middle" font-size="11.5" font-weight="900" fill="#78350f">✏️ Kalemin Boyu</text>
+                    </g>
+                </svg>`;
+            }
+            if (modelKey === 'room') {
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('room')" style="cursor:pointer;">
+                    <!-- Oda Krokisi (Üstten Görünüm) -->
+                    <rect x="64" y="28" width="252" height="126" rx="4" fill="#fefce8" stroke="#1e293b" stroke-width="4"/>
+                    <rect x="76" y="40" width="76" height="46" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="114" y="67" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">Yatak</text>
+                    <rect x="236" y="40" width="68" height="34" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+                    <text x="270" y="61" text-anchor="middle" font-size="11" font-weight="900" fill="#7c2d12">Masa</text>
+                    <rect x="148" y="96" width="96" height="44" rx="6" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+                    <text x="196" y="122" text-anchor="middle" font-size="11" font-weight="900" fill="#065f46">Halı</text>
+                    <!-- En & Boy Ölçü Çizgileri -->
+                    <line x1="64" y1="168" x2="316" y2="168" stroke="#d92638" stroke-width="2.5"/>
+                    <text x="190" y="182" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c">Odanın Boyu</text>
+                    <line x1="46" y1="28" x2="46" y2="154" stroke="#1565c0" stroke-width="2.5"/>
+                    <text x="32" y="94" text-anchor="middle" font-size="12" font-weight="900" fill="#1565c0" transform="rotate(-90 32 94)">Eni</text>
+                </svg>`;
+            }
+            if (modelKey === 'aquarium') {
+                const waterTop = zoomed ? 52 : 76;
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('aquarium')" style="cursor:pointer;">
+                    <!-- Akvaryum Camı -->
+                    <rect x="54" y="24" width="236" height="136" rx="6" fill="#f0f9ff" stroke="#0f172a" stroke-width="3"/>
+                    <!-- Su -->
+                    <rect x="57" y="${waterTop}" width="230" height="${157 - waterTop}" fill="#38bdf8" opacity="0.72"/>
+                    <!-- Balıklar -->
+                    <text x="128" y="126" font-size="24">🐠</text>
+                    <text x="206" y="108" font-size="22">🐟</text>
+                    <!-- Kum & Yosun -->
+                    <rect x="57" y="144" width="230" height="13" fill="#fde68a"/>
+                    <!-- Su Yüksekliği Çizgisi -->
+                    <line x1="312" y1="${waterTop}" x2="312" y2="157" stroke="#d92638" stroke-width="3"/>
+                    <line x1="304" y1="${waterTop}" x2="320" y2="${waterTop}" stroke="#d92638" stroke-width="2.5"/>
+                    <line x1="304" y1="157" x2="320" y2="157" stroke="#d92638" stroke-width="2.5"/>
+                    <text x="344" y="${(waterTop + 157) / 2 + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b91c1c">Su Yük.</text>
+                </svg>`;
+            }
+            if (modelKey === 'map') {
+                return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('map')" style="cursor:pointer;">
+                    <!-- Stilize Türkiye Haritası Silüeti -->
+                    <path d="M 24,84 Q 76,50 156,52 Q 252,48 352,66 Q 366,104 344,136 Q 268,144 176,142 Q 92,150 32,126 Z" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+                    <!-- Ankara & Erzurum Noktaları -->
+                    <path d="M 142,88 Q 218,62 292,86" fill="none" stroke="#d92638" stroke-width="3.5" stroke-dasharray="7,5"/>
+                    <circle cx="142" cy="88" r="8" fill="#1565c0" stroke="#fff" stroke-width="2"/>
+                    <text x="142" y="114" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0a3d8f">Ankara</text>
+                    <circle cx="292" cy="86" r="8" fill="#d92638" stroke="#fff" stroke-width="2"/>
+                    <text x="292" y="112" text-anchor="middle" font-size="12.5" font-weight="900" fill="#991724">Erzurum</text>
+                    <text x="${zoomed ? 255 : 195}" y="70" font-size="20">🚌</text>
+                </svg>`;
+            }
+            // field (futbol sahası)
+            return `<svg class="model-svg" viewBox="0 0 380 185" onclick="toggleE2Zoom('field')" style="cursor:pointer;">
+                <rect x="28" y="20" width="324" height="145" rx="8" fill="#2e8b22" stroke="${zoomed ? '#fde047' : '#ffffff'}" stroke-width="${zoomed ? 5 : 3.5}"/>
+                <line x1="190" y1="20" x2="190" y2="165" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="190" cy="92.5" r="26" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                <rect x="28" y="54" width="44" height="77" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+                <rect x="308" y="54" width="44" height="77" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+                <text x="190" y="181" text-anchor="middle" font-size="12" font-weight="900" fill="#1d6114">⚽ Futbol Sahasının Çevre Uzunluğu</text>
+            </svg>`;
+        }
+
+        function renderE2UnitStep(body, st) {
+            const solved = stepSolved[currentIdx];
+            const zoomed = !!S.e2Zoom[st.model];
+            const unitList = [
+                { sym: 'mm', name: 'Milimetre' },
+                { sym: 'cm', name: 'Santimetre' },
+                { sym: 'dm', name: 'Desimetre' },
+                { sym: 'm', name: 'Metre' },
+                { sym: 'km', name: 'Kilometre' }
+            ];
+
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        🎯 <b>Etkinlik 2: Ölçelim - Öğrenelim (Sayfa ${st.page}):</b> ${st.q}
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">🔎 Canlı Nesne Modeli</span>
+                            <span class="pill-stat">👆 İncelemek için modele tıkla</span>
+                        </div>
+                        ${buildE2ModelSVG(st.model, zoomed)}
+                        <button class="btn-action teal" onclick="toggleE2Zoom('${st.model}')">
+                            ${zoomed ? '🔄 Modeli Değiştir' : '✨ Modeli Canlandır / İncele'}
+                        </button>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${solved ? 'solved' : ''}">
+                                <div class="sub-q">En uygun uzunluk ölçme birimini seçiniz:</div>
+                                <div class="unit-picker-grid">
+                                    ${unitList.map(u => `
+                                        <button class="unit-btn ${solved && st.accept.includes(u.sym) ? 'correct' : ''}" onclick="checkE2Unit('${u.sym}', this)">
+                                            <span class="u-sym">${u.sym}</span>
+                                            <span class="u-name">${u.name}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar(st.note);
+        }
+
+        function toggleE2Zoom(key) {
+            initAudio(); playSound('pop');
+            S.e2Zoom[key] = !S.e2Zoom[key];
+            renderStep();
+        }
+        function checkE2Unit(sym, btn) {
+            initAudio();
+            const st = STEPS[currentIdx];
+            if (stepSolved[currentIdx]) return;
+            if (st.accept.includes(sym)) {
+                btn.classList.add('correct');
+                completeStep(st.note);
+                renderStep();
+            } else {
+                playSound('wrong');
+                btn.classList.add('wrong');
+                setTimeout(() => btn.classList.remove('wrong'), 380);
+                showToast('✖ Bu nesnenin büyüklüğünü düşünüp daha uygun birimi seçelim!', 'err');
+            }
+        }
+
+        // ==========================================
+        // 15) SAYFA 156 • ETKİNLİK 2 (h): DESİMETRE (dm) İÇİN 2 ÖRNEK
+        // ==========================================
+        const DM_ITEMS = [
+            { id: 'defter', emoji: '📓', name: 'Okul defterinin boyu', ok: true },
+            { id: 'karinca', emoji: '🐜', name: 'Bir karıncanın boyu', ok: false },
+            { id: 'tabak', emoji: '🍽️', name: 'Yemek tabağının çapı', ok: true },
+            { id: 'otoyol', emoji: '🛣️', name: 'İki şehir arası otoyol', ok: false },
+            { id: 'canta', emoji: '🎒', name: 'Okul çantasının yüksekliği', ok: true },
+            { id: 'laptop', emoji: '💻', name: 'Dizüstü bilgisayar genişliği', ok: true }
+        ];
+
+        function renderE2H(body) {
+            const solved = stepSolved[currentIdx];
+            body.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-text">
+                        📐 <b>Etkinlik 2 • h (Sayfa 156):</b> <b>Desimetre (dm)</b> ile ifade edilmesi daha uygun olan uzunluklara <b>iki örnek</b> belirleyiniz. <i>(1 dm = 10 cm)</i>
+                    </div>
+                </div>
+                <div class="workspace-grid">
+                    <div class="model-box">
+                        <div class="box-header">
+                            <span class="pill-title">📏 1 Desimetre (1 dm = 10 cm) Cetveli</span>
+                            <span class="pill-stat">Seçilen Örnek: ${S.dmPicked.length} / 2</span>
+                        </div>
+                        <svg class="model-svg" viewBox="0 0 360 66" style="max-width:360px;">
+                            <rect x="20" y="12" width="320" height="36" rx="6" fill="#fde047" stroke="#a16207" stroke-width="2.5"/>
+                            ${Array.from({ length: 11 }, (_, i) => `
+                                <line x1="${30 + i * 30}" y1="12" x2="${30 + i * 30}" y2="${i % 5 === 0 ? 32 : 24}" stroke="#78350f" stroke-width="2"/>
+                                <text x="${30 + i * 30}" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">${i}</text>
+                            `).join('')}
+                            <text x="180" y="63" text-anchor="middle" font-size="12" font-weight="900" fill="#004d40">1 dm = 10 cm</text>
+                        </svg>
+                        <div class="dm-cards-grid">
+                            ${DM_ITEMS.map(it => `
+                                <div class="dm-obj-card ${S.dmPicked.includes(it.id) ? 'ok-pick' : ''}" onclick="pickDmItem('${it.id}', ${it.ok}, this)">
+                                    <div class="dm-emoji">${it.emoji}</div>
+                                    <div class="dm-name">${it.name}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="right-box">
+                        <div class="steps-stack">
+                            <div class="sub-step ${solved ? 'solved' : ''}">
+                                <div class="sub-q">1) Soldaki nesnelerden <b>desimetre (dm)</b> ile ölçmeye uygun <b>2 örnek</b> seçiniz (${S.dmPicked.length}/2).</div>
+                                <div style="font-size:13.5px; font-weight:800; color:${solved ? 'var(--green-dark)' : '#475569'};">
+                                    ${solved ? '✅ Harika! 2 uygun desimetre örneği seçildi!' : '👆 Desimetre (10 cm katları) ile ifade edilebilecek 2 nesneye tıklayınız.'}
+                                </div>
+                            </div>
+                            <div class="sub-step">
+                                <div class="sub-q">2) İstersen sınıf arkadaşlarınla paylaşmak için kendi desimetre örneğini de buraya not edebilirsin:</div>
+                                <div class="ans-form">
+                                    <input class="ans-input wide-txt" type="text" placeholder="Örn: Çalışma masamın eni (6 dm)...">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-bar ${solved ? 'visible' : ''}" id="post-bar"></div>
+                    </div>
+                </div>
+            `;
+            if (solved) showPostBar('🏆 Muhteşem! 1 dm = 10 cm olduğu için defter boyu (2–3 dm), yemek tabağı çapı (2–3 dm), okul çantası (4 dm) veya bilgisayar genişliği (3–4 dm) desimetre ile ifade edilebilir!');
+        }
+
+        function pickDmItem(id, ok, el) {
+            initAudio();
+            if (stepSolved[currentIdx] || S.dmPicked.includes(id)) return;
+            if (ok) {
+                S.dmPicked.push(id);
+                score += 25;
+                if (S.dmPicked.length >= 2) {
+                    completeStep('🏆 Tebrikler! Desimetre (1 dm = 10 cm) ile ifade edilebilecek 2 uygun örnek seçtin ve Sayfa 154–156 atölyesini tamamladın!');
+                } else {
+                    playSound('correct'); launchConfetti('mini');
+                    showToast('✔ Harika! Şimdi 1 örnek daha seç!', 'ok');
+                }
+                renderStep();
+            } else {
+                playSound('wrong');
+                el.classList.add('bad-pick');
+                setTimeout(() => el.classList.remove('bad-pick'), 380);
+                showToast('✖ Bu nesne desimetre için çok küçük ya da çok büyük!', 'err');
+            }
+        }
+
+        // ==========================================
+        // TAMAMLANMA & KONTROLLÜ BİLGİ KUTUSU
+        // ==========================================
+        function completeStep(noteHtml) {
+            if (!stepSolved[currentIdx]) {
+                stepSolved[currentIdx] = true;
+                score += 50;
+            }
+            playSound('fanfare');
+            launchConfetti('big');
+            updateHUD();
+            showPostBar(noteHtml);
+        }
+
+        function showPostBar(noteHtml) {
+            currentModalNote = noteHtml;
+            const bar = document.getElementById('post-bar');
+            if (!bar) return;
+            const isLast = (currentIdx === STEPS.length - 1);
+            bar.innerHTML = `
+                <button class="btn-action" onclick="openInfoModal()">💡 Bilgi Kutusunu Aç</button>
+                <button class="btn-action orange" onclick="nextStep()">${isLast ? '🏆 Atölyeyi Tamamla' : 'Sonraki Soru ➡️'}</button>
+            `;
+            bar.classList.add('visible');
+        }
+
+        function openInfoModal() {
+            playSound('tick');
+            document.getElementById('info-modal-text').innerHTML = currentModalNote;
+            const nextBtn = document.getElementById('info-modal-next');
+            nextBtn.innerText = currentIdx === STEPS.length - 1 ? '🏆 Atölyeyi Tamamla' : 'Sonraki Soru ➡️';
+            nextBtn.onclick = () => { closeInfoModal(); nextStep(); };
+            document.getElementById('info-modal').classList.add('open');
+        }
+
+        function closeInfoModal() {
+            playSound('tick');
+            document.getElementById('info-modal').classList.remove('open');
+        }
+
+        function showFinalCelebration() {
+            playSound('fanfare');
+            launchConfetti('big');
+            document.getElementById('info-modal-text').innerHTML = `
+                <b>Tebrikler! 🏆📏🎉</b><br><br>
+                <b>Sayfa 154, 155 ve 156</b>'daki <b>Etkinlik 1 (a–d)</b>, <b>Uzunluk Ölçme Merdiveni</b> ve <b>Etkinlik 2 (a–h)</b> sorularının tamamını eksiksiz tamamladın!<br><br>
+                Toplam Puanın: <b>${score} ⭐</b>
+            `;
+            const nextBtn = document.getElementById('info-modal-next');
+            nextBtn.innerText = '🔄 Baştan Oyna';
+            nextBtn.onclick = () => location.reload();
+            document.getElementById('info-modal').classList.add('open');
+        }
+
+        // ==========================================
+        // TOAST & BOLCA KONFETİ
+        // ==========================================
+        let toastTimer = null;
+        function showToast(msg, type = '') {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.className = 'show' + (type ? ' ' + type : '');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        const cCanvas = document.getElementById('confetti-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        let confetti = [];
+        let animId = null;
+
+        function launchConfetti(size) {
+            cCanvas.width = window.innerWidth;
+            cCanvas.height = window.innerHeight;
+            const colors = ['#d92638', '#f57c00', '#f5b800', '#2e8b22', '#00796b', '#1565c0'];
+            const count = size === 'big' ? 125 : 22;
+            for (let i = 0; i < count; i++) {
+                confetti.push({
+                    x: cCanvas.width * (size === 'big' ? (0.2 + Math.random() * 0.6) : 0.5),
+                    y: cCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 21,
+                    vy: -(Math.random() * 14 + 5),
+                    r: Math.random() * 5.5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1
+                });
+            }
+            if (!animId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            confetti = confetti.filter(p => p.life > 0);
+            confetti.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.45;
+                p.life -= 0.017;
+                cCtx.globalAlpha = Math.max(0, p.life);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(p.x, p.y, p.r * 1.5, p.r);
+            });
+            cCtx.globalAlpha = 1;
+            if (confetti.length > 0) animId = requestAnimationFrame(animateConfetti);
+            else { cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); animId = null; }
+        }
+
+        window.onload = function () {
+            renderStep();
+        };
+    </script>
+</body>
+</html>
